@@ -19,7 +19,7 @@ spec:
       containers:
         - name: api
           image: qualicacao:1.0.0
-          imagePullPolicy: Always
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
           env:
