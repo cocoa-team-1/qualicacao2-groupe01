@@ -4,7 +4,7 @@ metadata:
   name: qualicacao
 spec:
   selector:
-    app: quali-cacao
+    app: qualicacao
   ports:
     - port: 80
       targetPort: 8000
