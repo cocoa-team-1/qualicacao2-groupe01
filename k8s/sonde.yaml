@@ -1,0 +1,30 @@
+# Client placé DANS le cluster : interroge le Service 5 fois par seconde
+# et affiche un bilan toutes les 2 secondes. Lecture : kubectl logs -f sonde
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sonde
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: sonde
+      image: qualicacao:1.0.0
+      imagePullPolicy: IfNotPresent
+      command: ["python", "-u", "-c"]
+      args:
+        - |
+          import collections, json, time, urllib.request
+          total_ok = total_ko = 0
+          while True:
+              versions, ko = collections.Counter(), 0
+              for _ in range(10):
+                  try:
+                      with urllib.request.urlopen("http://qualicacao/health", timeout=1) as r:
+                          versions[json.load(r)["version"]] += 1
+                  except Exception:
+                      ko += 1
+                  time.sleep(0.2)
+              total_ok += sum(versions.values())
+              total_ko += ko
+              print(time.strftime("%H:%M:%S"), "ok:", dict(versions), "| echecs:", ko,
+                    "| cumul ok/echecs:", total_ok, "/", total_ko)

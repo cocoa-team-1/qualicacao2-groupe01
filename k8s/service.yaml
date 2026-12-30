@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: qualicacao
+spec:
+  selector:
+    app: quali-cacao
+  ports:
+    - port: 80
+      targetPort: 8000
